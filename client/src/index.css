@@ -14,19 +14,19 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   scroll-behavior: smooth;
-  --primary: #f4f7fb;
-  --secondary: #1b2940;
-  --accent-one: #3568e8;
-  --accent-two: #ad4f35;
-  --page: var(--primary);
-  --surface: color-mix(in srgb, var(--primary) 97%, white);
-  --surface-soft: color-mix(in srgb, var(--primary) 90%, var(--secondary));
-  --ink: var(--secondary);
-  --muted: color-mix(in srgb, var(--secondary) 60%, var(--primary));
-  --line: color-mix(in srgb, var(--secondary) 13%, var(--primary));
+  --primary: #f8fafc;
+  --secondary: #0f172a;
+  --accent-one: #2563eb;
+  --accent-two: #d97706;
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: #eef2f7;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #dbe3ee;
   --accent: var(--accent-one);
   --accent-ink: #ffffff;
-  --header: color-mix(in srgb, var(--primary) 86%, transparent);
+  --header: rgba(248, 250, 252, 0.88);
 }
 
 * {
@@ -36,12 +36,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
   background-color: var(--page);
   background-image:
     radial-gradient(ellipse at 8% 8%, color-mix(in srgb, var(--accent-one) 7%, transparent), transparent 36%),

@@ -21,7 +21,10 @@ import { Link } from "react-scroll";
 import contactlight from "../assets/contactlight.gif";
 import gameapp from "../assets/gameapp.png";
 import newswave from "../assets/newswave.png";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import TechBubbleField from "./TechBubbleField";
+import ChessCorner from "./ChessCorner";
+import AboutSplitLens from "./AboutSplitLens";
 const skills = [
   { img: reactjs, imgtitle: "React JS" },
   { img: html, imgtitle: "HTML" },
@@ -136,6 +139,7 @@ export default function Content() {
   const [resumeStatus, setResumeStatus] = useState("");
   const [statusType, setStatusType] = useState("success");
   const [status, setStatus] = useState("");
+  const [activeJourney, setActiveJourney] = useState("revvity");
 
   const backendurl = import.meta.env.VITE_BACKEND_URL;
   const handleSubmit = async (event) => {
@@ -221,7 +225,7 @@ export default function Content() {
       <div className="hero-layout">
         {/* Text Section */}
         <div className="hero-copy">
-  <p className="eyebrow"><span className="status-dot" /> Software engineering · AI applications</p>
+
   <h1>
     Hey, I’m Ritesh More.
     <br />
@@ -230,10 +234,7 @@ export default function Content() {
     that puts AI to work.
   </h1>
 
-  <p className="hero-intro">
-    I’m a Software Engineer exploring how AI and well-crafted applications can come together to solve real problems.
-  </p>
-
+  
   <div className="hero-actions">
     <Link
       to="contact"
@@ -279,134 +280,83 @@ export default function Content() {
       <section id="about" className="about-section section-wrap section-space">
         <div>
           {/* Section Title */}
-          <p className="eyebrow">About me</p>
+        
           <h2 className="section-title">
-            Where software<br />meets intelligence.
+            A bit about me
           </h2>
 
-          {/* Grid Layout */}
-          <div className="about-grid">
-            {/* Left Panel - Description with Editor Style */}
-            <div className="about-story">
-              {/* Fake window bar */}
-              <div className="window-bar">
-                <span></span><span></span><span></span>
-                <span className="window-label">A bit about me</span>
-              </div>
-              <div className="about-story-copy">
-  <p>
-    Hi, I’m <span className="font-semibold">Ritesh Ravindra More</span> from Mumbai, India. I enjoy building useful software and exploring how <span className="font-medium">AI</span> can make digital products more capable and intuitive.
-  </p>
-
-  <p className="mt-4">
-    My focus is growing across both sides of the problem: thoughtful application development with <span className="font-medium">React</span>, <span className="font-medium">JavaScript</span>, and the <span className="font-medium">MERN</span> stack, alongside a deeper interest in practical AI engineering.
-  </p>
-
-  <p className="mt-4">
-    I believe the best solutions are not just clever technology: they are reliable, approachable tools that help someone do something better.
-  </p>
-</div>
-
-
-
-            </div>
-
-<div className="profile-code">
-  {/* Fake tab bar */}
-  <div className="code-tab">
-    <div className="flex items-center gap-3">
-      <span className="code-file">
-        profile.js
-      </span>
-      
-      </div>
-    <span className="code-language">JavaScript</span>
-  </div>
-
-  {/* Code block */}
-  <div className="code-content">
-  {/* Profile Object */}
-  <code className="block text-yellow-300">
-    let <span className="text-orange-400">profile</span> ={" "}
-    <span className="text-yellow-300">&#123;</span>
-  </code>
-  <code className="block">
-    &nbsp;&nbsp;<span className="text-green-400">name</span>:{" "}
-    <span className="text-cyan-300">&quot;Ritesh Ravindra More&quot;</span>,
-  </code>
-  <code className="block">
-    &nbsp;&nbsp;<span className="text-green-400">job</span>:{" "}
-    <span className="text-cyan-300">&quot;Developer&quot;</span>,
-  </code>
-  <code className="block">
-    &nbsp;&nbsp;<span className="text-green-400">education</span>:{" "}
-    <span className="text-cyan-300">&quot;MCA&quot;</span>,
-  </code>
-  <code className="block">
-    &nbsp;&nbsp;<span className="text-green-400">location</span>:{" "}
-    <span className="text-cyan-300">&quot;Mumbai&quot;</span>
-  </code>
-  <code className="block text-yellow-300">&#125;</code>
-
-  {/* Fun Function */}
-  <code className="block mt-6 text-green-400">
-    <span className="text-fuchsia-400">async function</span>{" "}
-    <span className="text-orange-400">startDay</span>() {"{"}
-  </code>
-  <code className="block pl-4 text-green-400">
-    <span className="text-blue-400">await</span>{" "}
-    <span className="text-pink-400">makeCoffee</span>();
-  </code>
-  <code className="block pl-4 text-green-400">
-    <span className="text-blue-400">await</span>{" "}
-    <span className="text-pink-400">writeCode</span>();
-  </code>
-  <code className="block pl-4 text-green-400">
-    <span className="text-blue-400">return</span>{" "}
-    <span className="text-amber-300">&quot;✨ Mission accomplished!&quot;</span>;
-  </code>
-  <code className="block text-green-400">{"}"}</code>
-</div>
-
-</div>
-
-          </div>
+          {/* Interactive Human + AI Split Lens */}
+          <AboutSplitLens />
         </div>
       </section>
 
       <section id="journey" className="journey-section section-wrap section-space">
         <div className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow">The path so far</p>
+          
             <h2 className="section-title">A few important<br />checkpoints.</h2>
           </div>
-          <p className="section-aside">
-            From a foundation in software to putting AI to work in real product workflows.
-          </p>
+          
         </div>
         <div className="journey-list">
-          {journey.map((item, index) => (
-            <article className="journey-item" key={item.id}>
-              <div className="journey-rail" aria-hidden="true">
-                <span className={`journey-marker${index === 1 ? " journey-marker-featured" : ""}`}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {index < journey.length - 1 && <span className="journey-connector" />}
-              </div>
-              <div className="journey-card">
-                <div className="journey-meta">
-                  <span>{item.type}</span>
-                  <time>{item.period}</time>
+          {journey.map((item, index) => {
+            const isOpen = activeJourney === item.id;
+            return (
+              <article
+                className={`journey-item ${isOpen ? "journey-item-active" : ""}`}
+                key={item.id}
+                onClick={() => setActiveJourney(isOpen ? null : item.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveJourney(isOpen ? null : item.id);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <div className="journey-rail" aria-hidden="true">
+                  <span className={`journey-marker${isOpen ? " journey-marker-featured" : ""}`}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {index < journey.length - 1 && <span className="journey-connector" />}
                 </div>
-                <h3>{item.title}</h3>
-                <p className="journey-organization">{item.organization}</p>
-                <p className="journey-description">{item.description}</p>
-                <div className="journey-tags">
-                  {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                <div className="journey-card">
+                  <div className="journey-meta" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div>
+                      <span>{item.type}</span>
+                      <time> · {item.period}</time>
+                    </div>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.75rem", color: "var(--muted)" }}>
+                      {isOpen ? "Expanded" : "Click to expand →"}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="journey-organization">{item.organization}</p>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25 }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        <p className="journey-description" style={{ marginTop: "0.65rem" }}>
+                          {item.description}
+                        </p>
+                        <div className="journey-tags">
+                          {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -415,37 +365,13 @@ export default function Content() {
   <div className="section-wrap">
       <div className="section-heading section-heading-row">
         <div>
-          <p className="eyebrow">Tools I work with</p>
+        
           <h2 className="section-title">Built across the stack.</h2>
         </div>
-        <p className="section-aside">A practical foundation in software development, with a growing focus on AI-powered applications.</p>
-      </div>
+         </div>
 
     <div className="skills-panel">
-      <motion.div
-        className="skills-grid"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.055 } },
-        }}
-      >
-        {skills.map((skill) => (
-          <motion.div
-            key={skill.imgtitle}
-            variants={{
-              hidden: { opacity: 0, y: 18, scale: 0.94 },
-              visible: { opacity: 1, y: 0, scale: 1 },
-            }}
-            whileHover={{ y: -5, rotate: 1.5, scale: 1.025 }}
-            transition={{ type: "spring", stiffness: 320, damping: 22 }}
-          >
-            <Skills img={skill.img} imgtitle={skill.imgtitle} />
-          </motion.div>
-        ))}
-      </motion.div>
+      <Skills skills={skills} />
     </div>
     <div className="learning-strip"><span className="learning-icon" aria-hidden="true">✳</span><p><strong>Currently exploring</strong> AI engineering, intelligent applications, and the software that brings them to people.</p></div>
   </div>
@@ -456,7 +382,7 @@ export default function Content() {
       <section id="projects" className="projects-section section-wrap section-space">
         <div className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow">Selected work</p>
+            
             <h2 className="section-title">Ideas made tangible.</h2>
           </div>
           <a className="text-link" href="https://github.com/moarray28" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
@@ -486,16 +412,7 @@ export default function Content() {
                         <p className="project-description">
                           {project.description}
                         </p>
-                        {project.liveLink && (
-                          <a
-                            href={project.liveLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-link"
-                          >
-                            See Live <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
+                        
                         <a
                           href={project.codeLink}
                           target="_blank"
@@ -510,128 +427,128 @@ export default function Content() {
         </div>
       </section>
 
-<section id="contact" className="contact-section section-wrap section-space scroll-mt-16">
-  {/* Title */}
-   <div className="contact-panel">
-
-
-  {/* Card */}
-    <div className="contact-grid">
-      {/* Illustration */}
-      <div className="contact-copy">
-        <p className="eyebrow">Have a good problem?</p>
-        <h2 className="section-title">Let’s make<br />something useful.</h2>
-        <p>Have an idea where software and AI can work better together? I’d be glad to hear about it.</p>
-        <div className="contact-art-card">
-          <img
-            src={contactlight}
-            alt="Illustration of a person at a desk receiving a message"
-            className="contact-art"
-            loading="lazy"
-          />
-        </div>
-      </div>
-
-      {/* Form */}
-      <div className="contact-form-wrap">
-        <form
-          className="contact-form"
-          onSubmit={handleSubmit}
-        >
-          {/* Name */}
-          <label
-            htmlFor="name"
-            className="form-label"
-          >
-            Your Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              setStatus("");
-            }}
-            placeholder="John Doe"
-            required
-            className="form-input"
-          />
-
-          {/* Email */}
-          <label
-            htmlFor="email"
-            className="form-label"
-          >
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setStatus("");
-            }}
-            placeholder="john@example.com"
-            required
-            className="form-input"
-          />
-
-          {/* Message */}
-          <label
-            htmlFor="message"
-            className="form-label"
-          >
-            Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows="4"
-            value={message}
-            onChange={(e) => {
-              setMessage(e.target.value);
-              setStatus("");
-            }}
-            placeholder="How can I help you?"
-            required
-            className="form-input form-textarea"
-          />
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="button button-primary send-button"
-          >
-            {loading ? "Sending..." : "Send Message"}
-          </button>
-
-          {/* Status Message */}
-          {!!status && (
-            <div
-              className={`form-status ${
-                statusType === "success"
-                  ? "success"
-                  : "error"
-              }`}
-              role="status"
-            >
-              {status}
-            </div>
-          )}
-        </form>
-      </div>
+<section id="contact" className="section-wrap section-space scroll-mt-16">
+  <div className="section-heading section-heading-row">
+    <div>
+      <p className="eyebrow">Get in touch</p>
+      <h2 className="section-title">Let's Connect</h2>
+    </div>
   </div>
+
+  <div
+    style={{
+      background: "transparent",
+      border: "none",
+      boxShadow: "none",
+      padding: "0",
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+      gap: "2rem",
+      alignItems: "center",
+    }}
+  >
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
+      <div
+        style={{
+          width: "220px",
+          height: "220px",
+          borderRadius: "9999px",
+          border: "2px solid var(--line)",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src={contactlight}
+          alt="Illustration of a person at a desk receiving a message"
+          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          loading="lazy"
+        />
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+        <a
+          href="mailto:moreritesh028@gmail.com"
+          style={{
+            fontFamily: "'DM Mono', monospace",
+            fontSize: "0.82rem",
+            color: "var(--accent-one)",
+          }}
+        >
+          moreritesh028@gmail.com
+        </a>
+        <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>· Mumbai, India</span>
+      </div>
+    </div>
+
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}
+    >
+      <input
+        id="name"
+        name="name"
+        type="text"
+        value={name}
+        onChange={(e) => {
+          setName(e.target.value);
+          setStatus("");
+        }}
+        placeholder="Your Name"
+        required
+        className="form-input"
+      />
+
+      <input
+        id="email"
+        name="email"
+        type="email"
+        value={email}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          setStatus("");
+        }}
+        placeholder="Your Email"
+        required
+        className="form-input"
+      />
+
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        value={message}
+        onChange={(e) => {
+          setMessage(e.target.value);
+          setStatus("");
+        }}
+        placeholder="Your Message"
+        required
+        className="form-input form-textarea"
+      />
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="button button-primary send-button"
+      >
+        {loading ? "Sending..." : "Send Message"}
+      </button>
+
+      {!!status && (
+        <div
+          className={`form-status ${statusType === "success" ? "success" : "error"}`}
+          role="status"
+        >
+          {status}
+        </div>
+      )}
+    </form>
   </div>
 </section>
 
-
-
-
+      <ChessCorner />
        </>
   );
 }

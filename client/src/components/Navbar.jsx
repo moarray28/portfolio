@@ -9,6 +9,7 @@ const navigation = [
   { label: "Skills", target: "skills" },
   { label: "Projects", target: "projects" },
   { label: "Contact", target: "contact" },
+  { label: "Chess", target: "chess" },
 ];
 
 export default function Navbar() {
