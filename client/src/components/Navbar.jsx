@@ -18,16 +18,55 @@ export default function Navbar() {
     return savedMode ? JSON.parse(savedMode) : true;
   });
   const [isOpen, setIsOpen] = useState(false);
+  const [isFloating, setIsFloating] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
     document.body.classList.toggle("dark", isDarkMode);
     localStorage.setItem("darkMode", JSON.stringify(isDarkMode));
   }, [isDarkMode]);
 
+  useEffect(() => {
+    let hideTimer;
+
+    const resetTimer = () => {
+      setIsHidden(false);
+      clearTimeout(hideTimer);
+      if (window.scrollY > 40) {
+        hideTimer = setTimeout(() => {
+          setIsHidden(true);
+        }, 3000);
+      }
+    };
+
+    const onScroll = () => {
+      const scrolled = window.scrollY > 40;
+      setIsFloating(scrolled);
+      if (!scrolled) {
+        setIsHidden(false);
+        clearTimeout(hideTimer);
+      } else {
+        resetTimer();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("mousemove", resetTimer, { passive: true });
+    return () => {
+      clearTimeout(hideTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("mousemove", resetTimer);
+    };
+  }, []);
+
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${isFloating ? " site-header-floating" : ""}${
+        isHidden && isFloating && !isOpen ? " site-header-hidden" : ""
+      }`}
+    >
       <nav className="nav-shell" aria-label="Main navigation">
         <Link to="hero" smooth duration={500} className="brand" onClick={closeMenu}>
           <span className="brand-mark">m.</span>

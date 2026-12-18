@@ -2282,9 +2282,33 @@ footer {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
+  transition: transform 280ms ease, opacity 280ms ease, width 280ms ease, border-radius 280ms ease;
+}
+
+.site-header-floating {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 780px);
+  border-radius: 999px;
+  background: var(--header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.28);
+}
+
+.site-header-floating .nav-shell {
+  padding: 0.55rem 1.25rem;
+}
+
+.site-header-hidden {
+  opacity: 0;
+  transform: translate(-50%, -120%);
+  pointer-events: none;
 }
 
 /* Very subtle Chess-Inspired Grid Backdrop with slow top-to-down wave */
