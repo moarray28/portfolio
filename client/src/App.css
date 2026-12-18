@@ -2276,10 +2276,15 @@
 
 /* Keep all page content above the chess backdrop */
 main,
-.site-header,
 footer {
   position: relative;
   z-index: 1;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 /* Very subtle Chess-Inspired Grid Backdrop with slow top-to-down wave */
