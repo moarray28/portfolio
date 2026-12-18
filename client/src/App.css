@@ -2284,7 +2284,7 @@ footer {
 .site-header {
   position: relative;
   z-index: 50;
-  transition: transform 280ms ease, opacity 280ms ease, width 280ms ease, border-radius 280ms ease;
+  transition: transform 280ms ease, opacity 280ms ease;
 }
 
 .site-header-floating {
